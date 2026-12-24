@@ -1,13 +1,11 @@
 import './App.css'
-import Form from './components/Form'
-import Sidebar from './components/Sidebar'
+import Login from './pages/Login'
 
 function App() {
 
   return (
     <>
-      <Sidebar />
-      <Form />
+      <Login />
     </>
   )
 }

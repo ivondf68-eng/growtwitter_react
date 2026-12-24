@@ -1,23 +1,24 @@
 import { Button } from "@mui/material";
+import { Container, Field, Input, Label } from "./styles";
 
 
 function Form() {
     return (
-        <form>
+        <Container>
             <h2>Entrar no Growtwitter</h2>
 
-            <div>
-                <label htmlFor="username">Username</label>
-                <input type="text" name="username" />
-            </div>
+            <Field>
+                <Label htmlFor="username">Username</Label>
+                <Input type="text" name="username" />
+            </Field>
 
-            <div>
-                <label htmlFor="password">Password</label>
-                <input type="password" name="password" />
-            </div>
+            <Field>
+                <Label htmlFor="password">Password</Label>
+                <Input type="password" name="password" />
+            </Field>
 
-            <Button variant="contained">Entrar</Button>
-        </form>
+            <Button variant="contained" sx={{textTransform: 'none', backgroundColor: '#2196e8', borderRadius: '10px'}} >Entrar</Button>
+        </Container>
     )
 }
 

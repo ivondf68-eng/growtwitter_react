@@ -7,7 +7,8 @@ export const Container = styled.form`
     gap: 24px;
 
     width: 40%;
-    padding: 48px
+    padding: 48px;
+    margin: 20px;
 
     h2{
         font-size: 24px;

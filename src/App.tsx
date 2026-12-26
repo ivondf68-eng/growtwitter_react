@@ -1,11 +1,11 @@
 import './App.css'
-import NotFound from './pages/NotFound'
+import AppRoutes from './config/routes'
 
 function App() {
 
   return (
     <>
-      <NotFound />
+      <AppRoutes />
     </>
   )
 }

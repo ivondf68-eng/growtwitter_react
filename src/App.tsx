@@ -1,11 +1,11 @@
 import './App.css'
-import ModalLoading from './components/ModalLoading'
+import ModalAlert from './components/ModalAlert'
 
 function App() {
 
   return (
     <>
-      <ModalLoading />
+      <ModalAlert open={true} message='Fields not provided (username and password)' />
     </>
   )
 }

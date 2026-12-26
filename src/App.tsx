@@ -1,11 +1,11 @@
 import './App.css'
-import Login from './pages/Login'
+import ModalLoading from './components/ModalLoading'
 
 function App() {
 
   return (
     <>
-      <Login />
+      <ModalLoading />
     </>
   )
 }

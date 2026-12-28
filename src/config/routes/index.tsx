@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "../../pages/Login";
 import NotFound from "../../pages/NotFound";
 import Layout from "../layout";
-import Tweet from "../../components/Tweet";
+import Home from "../../pages/Home";
 
 function AppRoutes() {
     return (
@@ -13,7 +13,7 @@ function AppRoutes() {
                 <Route element={<Layout />}>
                     <Route
                         path="/"
-                        element={<Tweet />}
+                        element={<Home />}
                     />
                 </Route>
 

@@ -1,30 +1,34 @@
 import { Avatar, IconButton, Typography } from "@mui/material";
-import type { Tweet } from "../../models/tweet.models";
+import type { Tweet as TweetModel } from "../../models/tweet.models";
 import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, FavoriteBorder } from "@mui/icons-material";
 import { Actions, Container, Content, Count, Header, Message, UserInfo } from "./style";
 
-function Tweet() {
+interface TweetProps {
+    tweet: TweetModel;
+}
+
+function Tweet(props: TweetProps) {
     return (
         <Container>
-            <Avatar src="https://images.unsplash.com/photo-1534528741775-53994a69daeb">
-                Growdev
+            <Avatar src={props.tweet.user.img}>
+                {props.tweet.user.nome.charAt(0)}
             </Avatar>
 
             <Content>
                 <Header>
                     <UserInfo>
                         <Typography sx={{ fontWeight: "bold" }}>
-                            Growdev
+                            {props.tweet.user.nome}
                         </Typography>
 
                         <Typography variant="caption" color="#545050">
-                            {new Date(2026-12-28).toLocaleString("pt-BR")}
+                            {new Date(props.tweet.dtCriacao).toLocaleString("pt-BR")}
                         </Typography>
                     </UserInfo>
                 </Header>
 
                 <Message>
-                    Teste
+                    {props.tweet.mensagem}
                 </Message>
 
                 <Actions>
@@ -34,7 +38,7 @@ function Tweet() {
                         </IconButton>
 
                         <Typography component="span">
-                            0
+                            {props.tweet._count.replies}
                         </Typography>
                     </Count>
 
@@ -44,7 +48,7 @@ function Tweet() {
                         </IconButton>
 
                         <Typography component="span">
-                            0
+                            {props.tweet._count.likes}
                         </Typography>
                     </Count>
 

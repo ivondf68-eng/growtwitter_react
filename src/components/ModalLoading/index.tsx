@@ -1,9 +1,13 @@
 import { CircularProgress, Dialog, DialogContent, Typography } from "@mui/material";
 import { Container } from "./styles";
 
-function ModalLoading({ open }: { open: boolean }) {
+interface ModalLoadingProps {
+    open: boolean
+} 
+
+function ModalLoading(props: ModalLoadingProps) {
     return (
-        <Dialog open={open}>
+        <Dialog open={props.open}>
             <DialogContent>
                 <Container>
                     <CircularProgress />

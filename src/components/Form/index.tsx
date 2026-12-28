@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 import { Container, Field, Input, Label } from "./styles";
-import { api } from "../../config/services/api";
+import { api } from "../../config/services/api.service";
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";

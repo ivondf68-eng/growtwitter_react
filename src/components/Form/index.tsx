@@ -44,16 +44,20 @@ function Form() {
                 senha
             });
 
-            if(response.status === 200){
-                localStorage.setItem("token", response.data.data);
-                navigate("/");
-            }
+            localStorage.setItem("token", response.data.data);
+            navigate("/");
+
         } catch(error){
-            if(axios.isAxiosError(error)){
+            if (axios.isAxiosError(error) && error.response) {
                 setAlert({
                     open: true,
-                    message: error.message ? "Invalid username or password" : error.message
-                })
+                    message: "Invalid username or password"
+                });
+            } else if (error instanceof Error) {
+                setAlert({
+                    open: true,
+                    message: error.message
+                });
             }
         } finally {
             setLoading(false);

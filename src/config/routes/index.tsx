@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "../../pages/Login";
 import NotFound from "../../pages/NotFound";
 import Layout from "../layout";
-import { Typography } from "@mui/material";
+import Tweet from "../../components/Tweet";
 
 function AppRoutes() {
     return (
@@ -13,11 +13,7 @@ function AppRoutes() {
                 <Route element={<Layout />}>
                     <Route
                         path="/"
-                        element={
-                            <Typography variant="h1" sx={{ fontSize: "16px" }}>
-                                Página Inicial
-                            </Typography>
-                        }
+                        element={<Tweet />}
                     />
                 </Route>
 

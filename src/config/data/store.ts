@@ -1,8 +1,11 @@
 
 import { configureStore } from "@reduxjs/toolkit";
+import tweetReducer from "./slices/tweetSlice"
 
 export const store = configureStore({
-    reducer: {}
+    reducer: {
+        tweets: tweetReducer
+    }
 });
 
 export type RootState = ReturnType<typeof store.getState>;

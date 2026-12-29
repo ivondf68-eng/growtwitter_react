@@ -8,11 +8,11 @@ export const Conversation = styled.div`
 export const ThreadLine = styled.div`
     position: absolute;
     left: 35px;
-    top: 70px;
-    bottom: 120px;
+    top: 20px;
+    bottom: 100px;
     width: 1px;
     background-color: #cccccc;
-    z-index: 10;
+    z-index: 1;
     pointer-events: none;
 `;
 
@@ -21,11 +21,11 @@ export const Container = styled.article`
     display: flex;
     gap: 12px;
     padding: 16px;
-    border-bottom: 1px solid #e0e0e0;
+    border-top: 1px solid #e0e0e0;
     width: 100%;
 
-    &.has-replies {
-        border-bottom: none;
+    &.reply {
+        border-top: none;
     }
 `;
 

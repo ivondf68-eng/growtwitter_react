@@ -51,7 +51,7 @@ function Tweet(props: TweetProps) {
                     <ThreadLine />
                 )}
 
-            <Container className={!props.isReply && props.tweet.replies?.length > 0 ? "has-replies" : ""}>
+            <Container className={props.isReply ? "reply" : ""}>
                 <Avatar src={props.tweet.user.img} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
                     {props.tweet.user.nome.charAt(0)}
                 </Avatar>

@@ -38,6 +38,24 @@ export const createReply = createAsyncThunk("tweets/createReply", async (data: C
     }
 );
 
+export const createLike = createAsyncThunk("tweets/createLike", async (idTweet: string, { dispatch }) => {
+        await tweetService.createLike(idTweet);
+
+        await dispatch(fetchTweets());
+
+        return true;
+    }
+);
+
+export const deleteLike = createAsyncThunk("tweets/deleteLike", async (idTweet: string, { dispatch }) => {
+        await tweetService.deleteLike(idTweet);
+
+        await dispatch(fetchTweets());
+
+        return true;
+    }
+);
+
 const tweetSlice = createSlice({
     name: "tweets",
     initialState,
@@ -85,6 +103,34 @@ const tweetSlice = createSlice({
         builder.addCase(createReply.rejected, (state, action) => {
             state.loading = false;
             state.error = action.error.message ?? "Erro ao criar resposta.";
+        });
+
+        builder.addCase(createLike.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+
+        builder.addCase(createLike.fulfilled, (state) => {
+            state.loading = false;
+        });
+
+        builder.addCase(createLike.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message ?? "Erro ao curtir o Tweet.";
+        });
+
+        builder.addCase(deleteLike.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+
+        builder.addCase(deleteLike.fulfilled, (state) => {
+            state.loading = false;
+        });
+
+        builder.addCase(deleteLike.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message ?? "Erro ao remover curtida.";
         });
     }
 });

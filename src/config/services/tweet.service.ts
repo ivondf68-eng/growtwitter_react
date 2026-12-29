@@ -15,6 +15,18 @@ class TweetService {
 
         return response.data;
     }
+
+    public async createLike(idTweet: string) {
+        const response = await api.post(`/tweets/${idTweet}/like`);
+
+        return response.data;
+    }
+
+    public async deleteLike(idTweet: string) {
+        const response = await api.delete(`/tweets/${idTweet}/like`);
+
+        return response.data;
+    }
 }
 
 export const tweetService = new TweetService();

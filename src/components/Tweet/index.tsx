@@ -4,6 +4,8 @@ import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, FavoriteBorder } from
 import { Actions, Container, Content, Conversation, Count, Header, Message, ThreadLine, UserInfo } from "./style";
 import { useState } from "react";
 import ModalTweet from "../ModalTweet";
+import { useAppDispatch } from "../../config/data/hooks";
+import { createReply } from "../../config/data/slices/tweetSlice";
 
 interface TweetProps {
     tweet: TweetModel;
@@ -12,6 +14,18 @@ interface TweetProps {
 
 function Tweet(props: TweetProps) {
     const [openModal, setOpenModal] = useState(false);
+    const dispatch = useAppDispatch();
+
+    async function handleReply(message: string) {
+        const result = await dispatch(createReply({
+            idTweetPai: props.tweet.idTweet,
+            mensagem: message
+        }));
+
+        if (createReply.fulfilled.match(result)) {
+            setOpenModal(false);
+        }
+    }
 
     return (
         <Conversation>
@@ -84,7 +98,7 @@ function Tweet(props: TweetProps) {
             <ModalTweet
                 open={openModal}
                 onClose={() => setOpenModal(false)}
-                onTweet={(message) => console.log(message)}
+                onTweet={handleReply}
             />
         </Conversation>
     )

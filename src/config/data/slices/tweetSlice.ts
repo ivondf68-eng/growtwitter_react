@@ -11,6 +11,11 @@ interface TweetState {
     message: string | null;
 }
 
+interface CreateReplyDTO {
+    idTweetPai: string;
+    mensagem: string;
+}
+
 const initialState: TweetState = {
     tweets: [],
     loading: false,
@@ -23,6 +28,15 @@ export const fetchTweets = createAsyncThunk("tweets/fetchTweets", async (): Prom
 
     return response;
 });
+
+export const createReply = createAsyncThunk("tweets/createReply", async (data: CreateReplyDTO, { dispatch }) => {
+        await tweetService.createReply(data.idTweetPai, data.mensagem);
+
+        await dispatch(fetchTweets());
+
+        return true;
+    }
+);
 
 const tweetSlice = createSlice({
     name: "tweets",
@@ -56,6 +70,21 @@ const tweetSlice = createSlice({
         builder.addCase(fetchTweets.rejected, (state, action) => {
             state.loading = false;
             state.error = action.error.message ?? "Erro ao carregar o feed.";
+        });
+
+        builder.addCase(createReply.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+            state.message = null;
+        });
+
+        builder.addCase(createReply.fulfilled, (state) => {
+            state.loading = false;
+        });
+
+        builder.addCase(createReply.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message ?? "Erro ao criar resposta.";
         });
     }
 });

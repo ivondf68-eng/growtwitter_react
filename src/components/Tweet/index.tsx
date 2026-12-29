@@ -2,6 +2,8 @@ import { Avatar, IconButton, Typography } from "@mui/material";
 import type { Tweet as TweetModel } from "../../models/tweet.models";
 import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, FavoriteBorder } from "@mui/icons-material";
 import { Actions, Container, Content, Conversation, Count, Header, Message, ThreadLine, UserInfo } from "./style";
+import { useState } from "react";
+import ModalTweet from "../ModalTweet";
 
 interface TweetProps {
     tweet: TweetModel;
@@ -9,6 +11,8 @@ interface TweetProps {
 }
 
 function Tweet(props: TweetProps) {
+    const [openModal, setOpenModal] = useState(false);
+
     return (
         <Conversation>
                 {!props.isReply && props.tweet.replies?.length > 0 && (
@@ -40,7 +44,7 @@ function Tweet(props: TweetProps) {
                     <Actions>
                         {!props.isReply && (
                             <Count>
-                                <IconButton aria-label="Responder">
+                                <IconButton aria-label="Responder" onClick={() => setOpenModal(true)}>
                                     <ChatBubbleOutlineOutlined />
                                 </IconButton>
 
@@ -76,6 +80,12 @@ function Tweet(props: TweetProps) {
                     isReply
                 />
             ))}
+
+            <ModalTweet
+                open={openModal}
+                onClose={() => setOpenModal(false)}
+                onTweet={(message) => console.log(message)}
+            />
         </Conversation>
     )
 }

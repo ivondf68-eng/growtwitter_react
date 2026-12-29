@@ -6,6 +6,7 @@ import { useState } from "react";
 import ModalTweet from "../ModalTweet";
 import { useAppDispatch } from "../../config/data/hooks";
 import { createLike, createReply, deleteLike, deleteTweet } from "../../config/data/slices/tweetSlice";
+import defaultProfile from "../../assets/default_profile.png"
 
 interface TweetProps {
     tweet: TweetModel;
@@ -52,7 +53,7 @@ function Tweet(props: TweetProps) {
                 )}
 
             <Container className={props.isReply ? "reply" : ""}>
-                <Avatar src={props.tweet.user.img} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
+                <Avatar src={props.tweet.user.img ? props.tweet.user.img : defaultProfile} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
                     {props.tweet.user.nome.charAt(0)}
                 </Avatar>
 

@@ -1,11 +1,32 @@
 import styled from "styled-components";
 
+export const Conversation = styled.div`
+    position: relative;
+    width: 100%;
+`;
+
+export const ThreadLine = styled.div`
+    position: absolute;
+    left: 35px;
+    top: 70px;
+    bottom: 120px;
+    width: 1px;
+    background-color: #cccccc;
+    z-index: 10;
+    pointer-events: none;
+`;
+
 export const Container = styled.article`
+    position: relative;
     display: flex;
     gap: 12px;
     padding: 16px;
     border-bottom: 1px solid #e0e0e0;
     width: 100%;
+
+    &.has-replies {
+        border-bottom: none;
+    }
 `;
 
 export const Content = styled.div`
@@ -40,5 +61,7 @@ export const Actions = styled.div`
 `;
 
 export const Count = styled.div`
-    gap: 25px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 `;

@@ -1,66 +1,82 @@
 import { Avatar, IconButton, Typography } from "@mui/material";
 import type { Tweet as TweetModel } from "../../models/tweet.models";
 import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, FavoriteBorder } from "@mui/icons-material";
-import { Actions, Container, Content, Count, Header, Message, UserInfo } from "./style";
+import { Actions, Container, Content, Conversation, Count, Header, Message, ThreadLine, UserInfo } from "./style";
 
 interface TweetProps {
     tweet: TweetModel;
+    isReply?: boolean
 }
 
 function Tweet(props: TweetProps) {
     return (
-        <Container>
-            <Avatar src={props.tweet.user.img}>
-                {props.tweet.user.nome.charAt(0)}
-            </Avatar>
+        <Conversation>
+                {!props.isReply && props.tweet.replies?.length > 0 && (
+                    <ThreadLine />
+                )}
 
-            <Content>
-                <Header>
-                    <UserInfo>
-                        <Typography sx={{ fontWeight: "bold" }}>
-                            {props.tweet.user.nome}
-                        </Typography>
+            <Container className={!props.isReply && props.tweet.replies?.length > 0 ? "has-replies" : ""}>
+                <Avatar src={props.tweet.user.img} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
+                    {props.tweet.user.nome.charAt(0)}
+                </Avatar>
 
-                        <Typography variant="caption" color="#545050">
-                            {new Date(props.tweet.dtCriacao).toLocaleString("pt-BR")}
-                        </Typography>
-                    </UserInfo>
-                </Header>
+                <Content>
+                    <Header>
+                        <UserInfo>
+                            <Typography sx={{ fontWeight: "bold" }}>
+                                {props.tweet.user.nome}
+                            </Typography>
 
-                <Message>
-                    {props.tweet.mensagem}
-                </Message>
+                            <Typography variant="caption" color="#545050">
+                                {new Date(props.tweet.dtCriacao).toLocaleString("pt-BR")}
+                            </Typography>
+                        </UserInfo>
+                    </Header>
 
-                <Actions>
-                    <Count>
-                        <IconButton aria-label="Responder">
-                            <ChatBubbleOutlineOutlined />
-                        </IconButton>
+                    <Message>
+                        {props.tweet.mensagem}
+                    </Message>
 
-                        <Typography component="span">
-                            {props.tweet._count.replies}
-                        </Typography>
-                    </Count>
+                    <Actions>
+                        {!props.isReply && (
+                            <Count>
+                                <IconButton aria-label="Responder">
+                                    <ChatBubbleOutlineOutlined />
+                                </IconButton>
 
-                    <Count>
-                        <IconButton aria-label="Curtir">
-                            <FavoriteBorder />
-                        </IconButton>
+                                <Typography component="span">
+                                    {props.tweet._count.replies}
+                                </Typography>
+                            </Count>
+                        )}
 
-                        <Typography component="span">
-                            {props.tweet._count.likes}
-                        </Typography>
-                    </Count>
+                        <Count>
+                            <IconButton aria-label="Curtir">
+                                <FavoriteBorder />
+                            </IconButton>
 
-                    <Count>
-                        <IconButton aria-label="Excluir">
-                            <DeleteOutlineOutlined />
-                        </IconButton>
-                    </Count>
-                        
-                </Actions>
-            </Content>
-        </Container>
+                            <Typography component="span">
+                                {props.tweet._count.likes}
+                            </Typography>
+                        </Count>
+
+                        <Count>
+                            <IconButton aria-label="Excluir">
+                                <DeleteOutlineOutlined />
+                            </IconButton>
+                        </Count>
+                    </Actions>
+                </Content>
+            </Container>
+
+            {!props.isReply && props.tweet.replies?.map((reply) => (
+                <Tweet
+                    key={reply.idTweet}
+                    tweet={reply}
+                    isReply
+                />
+            ))}
+        </Conversation>
     )
 }
 

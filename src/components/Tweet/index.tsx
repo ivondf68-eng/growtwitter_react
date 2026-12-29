@@ -1,11 +1,11 @@
 import { Avatar, IconButton, Typography } from "@mui/material";
 import type { Tweet as TweetModel } from "../../models/tweet.models";
-import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, FavoriteBorder } from "@mui/icons-material";
+import { ChatBubbleOutlineOutlined, DeleteOutlineOutlined, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { Actions, Container, Content, Conversation, Count, Header, Message, ThreadLine, UserInfo } from "./style";
 import { useState } from "react";
 import ModalTweet from "../ModalTweet";
 import { useAppDispatch } from "../../config/data/hooks";
-import { createReply } from "../../config/data/slices/tweetSlice";
+import { createLike, createReply, deleteLike } from "../../config/data/slices/tweetSlice";
 
 interface TweetProps {
     tweet: TweetModel;
@@ -16,6 +16,12 @@ function Tweet(props: TweetProps) {
     const [openModal, setOpenModal] = useState(false);
     const dispatch = useAppDispatch();
 
+    const user = JSON.parse(localStorage.getItem("user") || ("null"));
+
+    const isLiked = props.tweet.likes?.some(
+        like => like.idUser === user?.idUser
+    ) ?? false;
+
     async function handleReply(message: string) {
         const result = await dispatch(createReply({
             idTweetPai: props.tweet.idTweet,
@@ -24,6 +30,14 @@ function Tweet(props: TweetProps) {
 
         if (createReply.fulfilled.match(result)) {
             setOpenModal(false);
+        }
+    }
+
+    async function handleLike() {
+        if (isLiked) {
+            await dispatch(deleteLike(props.tweet.idTweet));
+        } else {
+            await dispatch(createLike(props.tweet.idTweet));
         }
     }
 
@@ -69,8 +83,12 @@ function Tweet(props: TweetProps) {
                         )}
 
                         <Count>
-                            <IconButton aria-label="Curtir">
-                                <FavoriteBorder />
+                            <IconButton aria-label="Curtir" onClick={handleLike}>
+                                {isLiked ? (
+                                    <Favorite color="error" />
+                                ):(
+                                    <FavoriteBorder />
+                                )}
                             </IconButton>
 
                             <Typography component="span">

@@ -10,12 +10,10 @@ import ModalAlert from "../ModalAlert";
 interface LoginResponse {
     code: number;
     message: string;
-    data: {
-        token: string;
-        user: {
-            idUser: string;
-            nome: string;
-        };
+    data: string;
+    user: {
+        idUser: string;
+        nome: string;
     };
 }
 
@@ -56,7 +54,9 @@ function Form() {
                 senha
             });
 
-            const { token, user } = response.data.data;
+            console.log("Resposta do login:", response.data);
+
+            const { data: token, user } = response.data;
 
             localStorage.setItem("token", token);
             localStorage.setItem("user", JSON.stringify(user));

@@ -7,6 +7,18 @@ import axios from "axios";
 import ModalLoading from "../ModalLoading";
 import ModalAlert from "../ModalAlert";
 
+interface LoginResponse {
+    code: number;
+    message: string;
+    data: {
+        token: string;
+        user: {
+            idUser: string;
+            nome: string;
+        };
+    };
+}
+
 
 function Form() {
     const username = useRef<HTMLInputElement>(null);
@@ -39,12 +51,16 @@ function Form() {
                 return;
             }
 
-            const response = await api.post("/login", {
+            const response = await api.post<LoginResponse>("/login", {
                 email,
                 senha
             });
 
-            localStorage.setItem("token", response.data.data);
+            const { token, user } = response.data.data;
+
+            localStorage.setItem("token", token);
+            localStorage.setItem("user", JSON.stringify(user));
+
             navigate("/");
 
         } catch(error){

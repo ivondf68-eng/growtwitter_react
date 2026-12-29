@@ -5,7 +5,7 @@ import { Actions, Container, Content, Conversation, Count, Header, Message, Thre
 import { useState } from "react";
 import ModalTweet from "../ModalTweet";
 import { useAppDispatch } from "../../config/data/hooks";
-import { createLike, createReply, deleteLike } from "../../config/data/slices/tweetSlice";
+import { createLike, createReply, deleteLike, deleteTweet } from "../../config/data/slices/tweetSlice";
 
 interface TweetProps {
     tweet: TweetModel;
@@ -39,6 +39,10 @@ function Tweet(props: TweetProps) {
         } else {
             await dispatch(createLike(props.tweet.idTweet));
         }
+    }
+
+    async function handleDelete() {
+        await dispatch(deleteTweet(props.tweet.idTweet));
     }
 
     return (
@@ -97,7 +101,7 @@ function Tweet(props: TweetProps) {
                         </Count>
 
                         <Count>
-                            <IconButton aria-label="Excluir">
+                            <IconButton aria-label="Excluir" onClick={handleDelete}>
                                 <DeleteOutlineOutlined />
                             </IconButton>
                         </Count>

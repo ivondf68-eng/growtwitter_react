@@ -27,6 +27,12 @@ class TweetService {
 
         return response.data;
     }
+
+    public async deleteTweet(idTweet: string) {
+        const response = await api.delete(`/tweets/${idTweet}`);
+        
+        return response.data;
+    }
 }
 
 export const tweetService = new TweetService();

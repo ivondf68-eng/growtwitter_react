@@ -56,6 +56,15 @@ export const deleteLike = createAsyncThunk("tweets/deleteLike", async (idTweet: 
     }
 );
 
+export const deleteTweet = createAsyncThunk("tweets/deleteTweet", async (idTweet: string, { dispatch }) => {
+        await tweetService.deleteTweet(idTweet);
+
+        await dispatch(fetchTweets());
+
+        return true;
+    }
+);
+
 const tweetSlice = createSlice({
     name: "tweets",
     initialState,
@@ -131,6 +140,20 @@ const tweetSlice = createSlice({
         builder.addCase(deleteLike.rejected, (state, action) => {
             state.loading = false;
             state.error = action.error.message ?? "Erro ao remover curtida.";
+        });
+
+        builder.addCase(deleteTweet.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+
+        builder.addCase(deleteTweet.fulfilled, (state) => {
+            state.loading = false;
+        });
+
+        builder.addCase(deleteTweet.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message ?? "Erro ao excluir tweet.";
         });
     }
 });

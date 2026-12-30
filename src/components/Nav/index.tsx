@@ -50,7 +50,7 @@ function Nav() {
                     Página Inicial
                 </ListItemButton>
 
-                <ListItemButton sx={{ padding: "8px 0px" }}>
+                <ListItemButton onClick={() => navigate("/explore")} sx={{ padding: "8px 0px" }}>
                     <Tag />
                     Explorar
                 </ListItemButton>

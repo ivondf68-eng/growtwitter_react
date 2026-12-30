@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../config/data/hooks";
 import { fetchTweets } from "../../config/data/slices/tweetSlice";
-import ModalLoading from "../../components/ModalLoading";
 import { Typography } from "@mui/material";
 import Tweet from "../../components/Tweet";
 import { Header } from "./styles";
@@ -9,7 +8,7 @@ import { Header } from "./styles";
 function Home(){
     const dispatch = useAppDispatch();
 
-    const { tweets, loading, error, message } = useAppSelector(
+    const { tweets, error, message } = useAppSelector(
         (state) => state.tweets
     );
 
@@ -22,8 +21,6 @@ function Home(){
             <Header>
                 <Typography variant="h1" sx={{ fontWeight: "bold", fontSize: "20px" }}>Página Inicial</Typography>
             </Header>
-
-            <ModalLoading open={loading} />
 
             {error ? (
                 <Typography color="error" sx={{ padding: 2 }}>

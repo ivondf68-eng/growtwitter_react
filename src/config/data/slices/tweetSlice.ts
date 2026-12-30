@@ -29,6 +29,17 @@ export const fetchTweets = createAsyncThunk("tweets/fetchTweets", async (): Prom
     return response;
 });
 
+export const createTweet = createAsyncThunk(
+    "tweets/createTweet",
+    async (mensagem: string, { dispatch }) => {
+        await tweetService.createTweet(mensagem);
+
+        await dispatch(fetchTweets());
+
+        return true;
+    }
+);
+
 export const createReply = createAsyncThunk("tweets/createReply", async (data: CreateReplyDTO, { dispatch }) => {
         await tweetService.createReply(data.idTweetPai, data.mensagem);
 
@@ -97,6 +108,20 @@ const tweetSlice = createSlice({
         builder.addCase(fetchTweets.rejected, (state, action) => {
             state.loading = false;
             state.error = action.error.message ?? "Erro ao carregar o feed.";
+        });
+
+        builder.addCase(createTweet.pending, (state) => {
+            state.loading = true;
+            state.error = null;
+        });
+
+        builder.addCase(createTweet.fulfilled, (state) => {
+            state.loading = false;
+        });
+
+        builder.addCase(createTweet.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.error.message ?? "Erro ao criar Tweet.";
         });
 
         builder.addCase(createReply.pending, (state) => {

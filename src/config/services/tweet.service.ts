@@ -8,6 +8,12 @@ class TweetService {
         return response.data;
     }
 
+    public async createTweet(mensagem: string) {
+        const response = await api.post("/tweets", { mensagem });
+        
+        return response.data;
+    }
+
     public async createReply(idTweetPai: string, mensagem: string) {
         const response = await api.post(`/tweets/${idTweetPai}/replies`, {
             mensagem

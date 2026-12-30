@@ -19,6 +19,8 @@ function Tweet(props: TweetProps) {
 
     const user = JSON.parse(localStorage.getItem("user") || ("null"));
 
+    const canDelete = props.tweet.idUser === user?.idUser;
+
     const isLiked = props.tweet.likes?.some(
         like => like.idUser === user?.idUser
     ) ?? false;
@@ -101,11 +103,13 @@ function Tweet(props: TweetProps) {
                             </Typography>
                         </Count>
 
-                        <Count>
-                            <IconButton aria-label="Excluir" onClick={handleDelete}>
-                                <DeleteOutlineOutlined />
-                            </IconButton>
-                        </Count>
+                        {canDelete && (
+                            <Count>
+                                <IconButton aria-label="Excluir" onClick={handleDelete}>
+                                    <DeleteOutlineOutlined />
+                                </IconButton>
+                            </Count>
+                        )}
                     </Actions>
                 </Content>
             </Container>

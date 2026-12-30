@@ -5,7 +5,7 @@ import defaultProfile from "../../assets/default_profile.png"
 import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../config/data/hooks";
 import { useEffect } from "react";
-import { fetchUserById, filterUserTweets } from "../../config/data/slices/userSlice";
+import { fetchUserById } from "../../config/data/slices/userSlice";
 import { fetchTweets } from "../../config/data/slices/tweetSlice";
 import Tweet from "../../components/Tweet";
 
@@ -16,11 +16,15 @@ function Profile() {
     const loggedUser = useAppSelector((state) => state.auth.user);
     const feedTweets = useAppSelector((state) => state.tweets.tweets);
 
-    const { user, tweets, error, message } = useAppSelector(
+    const { user, error } = useAppSelector(
         (state) => state.user
     );
 
     const idUser = loggedUser ? JSON.parse(loggedUser).idUser : null;
+
+    const tweets = feedTweets.filter(
+        (tweet) => tweet.idUser === idUser
+    );
 
     useEffect(() => {
         if (idUser) {
@@ -28,16 +32,6 @@ function Profile() {
             dispatch(fetchTweets());
         }
     }, [dispatch, idUser]);
-
-    useEffect(() => {
-        if (idUser) {
-            const userTweets = feedTweets.filter(
-                (tweet) => tweet.idUser === idUser
-            );
-
-            dispatch(filterUserTweets(userTweets));
-        }
-    }, [dispatch, feedTweets, idUser]);
 
     return (
         <Container>
@@ -79,7 +73,7 @@ function Profile() {
                 </Typography>
             ) : tweets.length === 0 ? (
                 <Typography sx={{ padding: 2 }}>
-                    {message ?? "Este usuário ainda não publicou nenhum Tweet."}
+                    {"Este usuário ainda não publicou nenhum Tweet."}
                 </Typography>
             ) : (
                 tweets.map((tweet) => (

@@ -65,7 +65,7 @@ function Nav() {
                 Tweetar
             </Button>
 
-            <Box sx={{ display: "flex", alignItems: "center", marginTop: "auto",paddingBottom: "10px"}}>
+            <Box onClick={() => navigate("/profile")} sx={{ display: "flex", alignItems: "center", marginTop: "auto",paddingBottom: "10px"}}>
                 <Box sx={{ display: "flex", alignItems: "center", marginTop: "auto", paddingBottom: "10px" }}>
                     <Avatar src={defaultProfile} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
                         {user?.nome?.charAt(0)}

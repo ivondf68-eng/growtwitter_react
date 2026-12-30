@@ -1,29 +1,20 @@
 import { Button } from "@mui/material";
 import { Container, Field, Input, Label } from "./styles";
-import { api } from "../../config/services/api.service";
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import ModalLoading from "../ModalLoading";
 import ModalAlert from "../ModalAlert";
-
-interface LoginResponse {
-    code: number;
-    message: string;
-    data: string;
-    user: {
-        idUser: string;
-        nome: string;
-    };
-}
-
+import { useAppDispatch, useAppSelector } from "../../config/data/hooks";
+import { login } from "../../config/data/slices/authSlice";
 
 function Form() {
     const username = useRef<HTMLInputElement>(null);
     const password = useRef<HTMLInputElement>(null);
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
 
-    const [loading, setLoading] = useState(false);
+    const { loading } = useAppSelector((state) => state.auth);
+
     const [alert, setAlert] = useState({
         open: false,
         message: ""
@@ -35,48 +26,23 @@ function Form() {
         const email = username.current?.value;
         const senha = password.current?.value;
 
+        if(!email || !senha){            
+            setAlert({
+                open: true,
+                message: "Fields not provided (username and password)"
+            })
+            return;
+        }
 
-        try {
-            setLoading(true);
+        const result = await dispatch(login({ email, senha }));
 
-            if(!email || !senha){
-                setLoading(true);
-                
-                setAlert({
-                    open: true,
-                    message: "Fields not provided (username and password)"
-                })
-                return;
-            }
-
-            const response = await api.post<LoginResponse>("/login", {
-                email,
-                senha
-            });
-
-            console.log("Resposta do login:", response.data);
-
-            const { data: token, user } = response.data;
-
-            localStorage.setItem("token", token);
-            localStorage.setItem("user", JSON.stringify(user));
-
+        if (login.fulfilled.match(result)) {
             navigate("/");
-
-        } catch(error){
-            if (axios.isAxiosError(error) && error.response) {
-                setAlert({
-                    open: true,
-                    message: "Invalid username or password"
-                });
-            } else if (error instanceof Error) {
-                setAlert({
-                    open: true,
-                    message: error.message
-                });
-            }
-        } finally {
-            setLoading(false);
+        } else {
+            setAlert({
+                open: true,
+                message: "Invalid username or password"
+            });
         }
     }
 

@@ -4,6 +4,7 @@ import NotFound from "../../pages/NotFound";
 import Layout from "../layout";
 import Home from "../../pages/Home";
 import Explore from "../../pages/Explore";
+import Profile from "../../pages/Profile";
 
 function AppRoutes() {
     return (
@@ -20,6 +21,11 @@ function AppRoutes() {
                     <Route
                         path="/explore"
                         element={<Explore />}
+                    />
+
+                    <Route
+                        path="/profile"
+                        element={<Profile />}
                     />
                 </Route>
 

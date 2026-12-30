@@ -9,7 +9,7 @@ export const Header = styled.header`
 
     width: 100%;
     min-height: 45px;
-    padding: 5px 0;
+    padding: 8px;
 
     backdrop-filter: blur(10px);
     background-color: rgba(255, 255, 255, 0.85);

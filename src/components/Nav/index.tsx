@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, List, ListItemButton, Stack, Typography } from "@mui/material"
+import { Avatar, Box, Button, List, ListItemButton, Typography } from "@mui/material"
 import logoGrowdev from "../../assets/logo_growtweet.svg"
 import { Home, PersonOutlined, Tag } from "@mui/icons-material";
 import defaultProfile from "../../assets/default_profile.png"
@@ -55,7 +55,7 @@ function Nav() {
                     Explorar
                 </ListItemButton>
 
-                <ListItemButton sx={{ padding: "8px 0px" }}>
+                <ListItemButton onClick={() => navigate("/profile")} sx={{ padding: "8px 0px" }}>
                     <PersonOutlined />
                     Perfil
                 </ListItemButton>

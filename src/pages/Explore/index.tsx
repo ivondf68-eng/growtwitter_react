@@ -5,8 +5,8 @@ import { whatsHappening } from "../../config/data/whatsHappening";
 
 function Explore() {
     return (
-        <Box>
-            <Box sx={{ padding: "5px", borderBottom: "1px solid #e0e0e0" }}>
+        <Box sx={{ padding: "8px" }}>
+            <Box sx={{ borderBottom: "1px solid #e0e0e0" }}>
                 <Typography variant="h6" sx={{ fontWeight: "700" }}>
                     Explorar
                 </Typography>

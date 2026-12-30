@@ -1,11 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import tweetReducer from "./slices/tweetSlice";
+import userReducer from "./slices/userSlice";
 import authReducer from "./slices/authSlice";
 
 export const store = configureStore({
     reducer: {
         tweets: tweetReducer,
-        auth: authReducer
+        auth: authReducer,
+        user: userReducer
     }
 });
 

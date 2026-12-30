@@ -3,6 +3,7 @@ import { Typography } from "@mui/material";
 import { Container, LeftColumn, MainColumn, RightColumn } from "./styles";
 import { Outlet } from "react-router-dom";
 import Nav from "../../components/Nav";
+import RightSidebar from "../../components/RightSidebar";
 
 function Layout() {
     return (
@@ -17,7 +18,7 @@ function Layout() {
 
             <RightColumn>
                 <Typography variant="h1" sx={{ fontSize: "16px" }}>
-                    Assuntos em destaque
+                    <RightSidebar />
                 </Typography>
             </RightColumn>
         </Container>

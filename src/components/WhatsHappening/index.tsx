@@ -10,11 +10,11 @@ function WhatsHappening(props: WhatsHappeningProps) {
         <Box>
             {props.items.map((item, index) => (
                 <Box key={index} sx={{ marginBottom: "20px" }}>
-                    <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "13px" }} >
+                    <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "10px" }} >
                         {item.label}
                     </Typography>
 
-                    <Typography variant="body1" sx={{ fontWeight: 600, fontSize: "15px" }} >
+                    <Typography variant="body1" sx={{ fontWeight: 600, fontSize: "12px" }} >
                         {item.title}
                     </Typography>
                 </Box>

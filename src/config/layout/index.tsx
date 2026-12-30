@@ -2,14 +2,13 @@
 import { Typography } from "@mui/material";
 import { Container, LeftColumn, MainColumn, RightColumn } from "./styles";
 import { Outlet } from "react-router-dom";
+import Nav from "../../components/Nav";
 
 function Layout() {
     return (
         <Container>
             <LeftColumn>
-                <Typography variant="h1" sx={{ fontSize: "16px" }}>
-                    Navegação
-                </Typography>
+                <Nav />
             </LeftColumn>
 
             <MainColumn>

@@ -21,6 +21,11 @@ O desenvolvimento foi realizado utilizando React e TypeScript, buscando uma estr
 - Feed personalizado com publicações dos usuários seguidos.
 - Visualização de perfis e suas publicações.
 
+## Credenciais cadastradas para teste
+
+- Username: growdev@gmail.com
+- Password: 123456
+
 ## Tecnologias utilizadas
 
 - React 19: biblioteca para construção de interfaces.
@@ -114,5 +119,6 @@ O projeto possui estrutura preparada para receber novas funcionalidades e melhor
 - Edição de perfil.
 - Pesquisa de usuários e publicações.
 - Melhorias de acessibilidade.
+- Melhorias de responsividade.
 - Feed separado com tweets de usuários não seguidos.
 - Personalização de tema pelo usuário.

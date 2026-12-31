@@ -6,5 +6,6 @@ export interface UserResponseDTO {
     message: string;
     data?: User & {
         tweets: Tweet[];
+        isFollowing?: boolean;
     }
 }

@@ -5,8 +5,9 @@ import defaultProfile from "../../assets/default_profile.png"
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../config/data/hooks";
 import { useEffect } from "react";
-import { fetchUserById } from "../../config/data/slices/userSlice";
+import { createFollow, deleteFollow, fetchUserById } from "../../config/data/slices/userSlice";
 import Tweet from "../../components/Tweet";
+import ModalLoading from "../../components/ModalLoading";
 
 function Profile() {
     const navigate = useNavigate();
@@ -30,8 +31,21 @@ function Profile() {
         }
     }, [dispatch, userId]);
 
+    function handleFollow() {
+        if (!user){
+            return;
+        }
+
+        if (user.isFollowing) {
+            dispatch(deleteFollow(user.idUser));
+        } else {
+            dispatch(createFollow(user.idUser));
+        }
+    }
+
     return (
         <Container>
+            <ModalLoading open={loading} />
             <Header>
                 <IconButton onClick={() => navigate("/")}>
                     <ArrowBack />
@@ -63,8 +77,8 @@ function Profile() {
                     </Typography>
                 </Box>
 
-                {user?.idUser !== loggedUserId &&(
-                    <Button variant="contained" color="primary" sx={{ marginTop: "5px", borderRadius: "16px" }}>Follow</Button>
+                {user && user?.idUser !== loggedUserId &&(
+                    <Button onClick={handleFollow} disabled={loading} variant="contained" color="primary" sx={{ marginTop: "5px", borderRadius: "16px" }}>{user.isFollowing ? "Unfollow" : "Follow"}</Button>
                 )}
 
             </ProfileInfo>

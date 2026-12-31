@@ -7,6 +7,18 @@ class UserService {
         
         return response.data;
     }
+
+    public async createFollow(idSeguido: string) {
+        const response = await api.post(`/users/${idSeguido}/follow`);
+
+        return response.data;
+    }
+
+    public async deleteFollow(idSeguido: string) {
+        const response = await api.delete(`/users/${idSeguido}/follow`);
+
+        return response.data;
+    }
 }
 
 export const userService = new UserService();

@@ -27,4 +27,8 @@ export const Container = styled.aside`
         font-size: 16px;
         line-height: 1.6;
     }
+
+    @media (max-width: 600px) {
+        display: none;
+    }
 `

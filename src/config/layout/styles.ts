@@ -10,6 +10,10 @@ export const Container = styled.div`
     height: 100dvh;
     overflow: hidden;
     margin: 0 auto;
+
+    @media (max-width: 600px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 `;
 
 export const LeftColumn = styled.nav`
@@ -28,6 +32,11 @@ export const MainColumn = styled.main`
 
     border-left: 1px solid #e0e0e0;
     border-right: 1px solid #e0e0e0;
+
+    @media (max-width: 600px) {
+        width: 100%;
+        border: none;
+    }
 `;
 
 export const RightColumn = styled.aside`
@@ -35,4 +44,8 @@ export const RightColumn = styled.aside`
     min-height: 0;
     overflow-y: auto;
     padding: 32px;
+
+    @media (max-width: 600px) {
+        display: none;
+    }
 `;

@@ -17,6 +17,10 @@ export const Container = styled.form`
         text-align: center;
         margin-button: 8px;
     }
+
+    @media (max-width: 600px) {
+        width: 100%;
+    }
 `
 
 export const Field = styled.div`

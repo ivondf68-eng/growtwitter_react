@@ -1,4 +1,4 @@
-import { Avatar, Box, Button, List, ListItemButton, Typography } from "@mui/material"
+import { Avatar, Box, Button, ListItemButton, Typography } from "@mui/material"
 import logoGrowdev from "../../assets/logo_growtweet.svg"
 import { Home, PersonOutlined, Tag } from "@mui/icons-material";
 import defaultProfile from "../../assets/default_profile.png"
@@ -7,6 +7,7 @@ import { useState } from "react";
 import ModalTweet from "../ModalTweet";
 import { useAppDispatch } from "../../config/data/hooks";
 import { createTweet } from "../../config/data/slices/tweetSlice";
+import { BoxProfile, Container, ListNav } from "./styles";
 
 interface User {
     idUser: string;
@@ -42,10 +43,10 @@ function Nav() {
     }
 
     return (
-        <Box component="nav" sx={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
+        <Container>
             <Box component="img" src={logoGrowdev} alt="Growdev" sx={{ width: "100px" }} />
 
-            <List sx={{ padding: "0", fontSize: "18px" }}>
+            <ListNav>
                 <ListItemButton onClick={() => navigate("/")} sx={{ padding: "8px 0px" }}>
                     <Home />
                     Página Inicial
@@ -60,13 +61,13 @@ function Nav() {
                     <PersonOutlined />
                     Perfil
                 </ListItemButton>
-            </List>
+            </ListNav>
 
             <Button variant="contained" onClick={() => setOpenModal(true)} sx={{ padding: "12px", borderRadius: "25px", fontSize: "16px", textTransform: "none", backgroundColor: "#2196e8", width: "150px", marginTop: "10px" }} >
                 Tweetar
             </Button>
 
-            <Box onClick={() => navigate("/profile")} sx={{ display: "flex", alignItems: "center", marginTop: "auto",paddingBottom: "10px"}}>
+            <BoxProfile onClick={() => navigate("/profile")}>
                 <Box sx={{ display: "flex", alignItems: "center", marginTop: "auto", paddingBottom: "10px" }}>
                     <Avatar src={user?.img ?? defaultProfile} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
                         {user?.nome?.charAt(0)}
@@ -76,16 +77,16 @@ function Nav() {
                         {user?.nome}
                     </Typography>
                 </Box>
-            </Box>
+            </BoxProfile>
 
-            <Button variant="outlined" color="primary" onClick={handleLogout} sx={{ width: "fit-content" }}>Sair</Button>
+            <Button variant="outlined" color="primary" onClick={handleLogout} sx={{ width: "fit-content", marginTop: "8px" }}>Sair</Button>
 
             <ModalTweet
                 open={openModal}
                 onClose={() => setOpenModal(false)}
                 onTweet={handleCreateTweet}
             />
-        </Box>
+        </Container>
     )
 }
 

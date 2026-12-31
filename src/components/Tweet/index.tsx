@@ -7,6 +7,7 @@ import ModalTweet from "../ModalTweet";
 import { useAppDispatch } from "../../config/data/hooks";
 import { createLike, createReply, deleteLike, deleteTweet } from "../../config/data/slices/tweetSlice";
 import defaultProfile from "../../assets/default_profile.png"
+import { useNavigate } from "react-router-dom";
 
 interface TweetProps {
     tweet: TweetModel;
@@ -16,6 +17,11 @@ interface TweetProps {
 function Tweet(props: TweetProps) {
     const [openModal, setOpenModal] = useState(false);
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+
+    function handleProfile(){
+        navigate(`/profile/${props.tweet.idUser}`);
+    }
 
     const user = JSON.parse(localStorage.getItem("user") || ("null"));
 
@@ -55,14 +61,14 @@ function Tweet(props: TweetProps) {
                 )}
 
             <Container className={props.isReply ? "reply" : ""}>
-                <Avatar src={props.tweet.user.img ? props.tweet.user.img : defaultProfile} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
+                <Avatar onClick={handleProfile} src={props.tweet.user.img ? props.tweet.user.img : defaultProfile} sx={{ backgroundColor: "#fff", position: "relative", zIndex: "3" }}>
                     {props.tweet.user.nome.charAt(0)}
                 </Avatar>
 
                 <Content>
                     <Header>
                         <UserInfo>
-                            <Typography sx={{ fontWeight: "bold" }}>
+                            <Typography onClick={handleProfile} sx={{ fontWeight: "bold" }}>
                                 {props.tweet.user.nome}
                             </Typography>
 

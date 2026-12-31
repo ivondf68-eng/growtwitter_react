@@ -43,12 +43,14 @@ const userSlice = createSlice({
             state.loading = true;
             state.error = null;
             state.message = null;
+            state.user = null;
+            state.tweets = [];
         });
 
         builder.addCase(fetchUserById.fulfilled, (state, action) => {
             state.loading = false;
             state.user = action.payload.data ?? null;
-            state.tweets = [];
+            state.tweets = action.payload.data?.tweets ?? [];
             state.message = action.payload.message ?? null;
         });
 
@@ -58,7 +60,5 @@ const userSlice = createSlice({
         });
     }
 });
-
-export const { filterUserTweets } = userSlice.actions;
 
 export default userSlice.reducer;

@@ -29,6 +29,11 @@ function AppRoutes() {
                             path="/profile"
                             element={<Profile />}
                         />
+
+                        <Route
+                            path="/profile/:idUser"
+                            element={<Profile />}
+                        />
                     </Route>
                 </Route>
 

@@ -1,12 +1,11 @@
 import { ArrowBack } from "@mui/icons-material";
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, Button, IconButton, Typography } from "@mui/material";
 import { Banner, Container, Header, ProfileAvatar, ProfileInfo } from "./styles";
 import defaultProfile from "../../assets/default_profile.png"
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../config/data/hooks";
 import { useEffect } from "react";
 import { fetchUserById } from "../../config/data/slices/userSlice";
-import { fetchTweets } from "../../config/data/slices/tweetSlice";
 import Tweet from "../../components/Tweet";
 
 function Profile() {
@@ -14,24 +13,22 @@ function Profile() {
     const dispatch = useAppDispatch();
 
     const loggedUser = useAppSelector((state) => state.auth.user);
-    const feedTweets = useAppSelector((state) => state.tweets.tweets);
 
-    const { user, error } = useAppSelector(
+    const { user, tweets, loading, error } = useAppSelector(
         (state) => state.user
     );
 
-    const idUser = loggedUser ? JSON.parse(loggedUser).idUser : null;
+    const { idUser } = useParams();
 
-    const tweets = feedTweets.filter(
-        (tweet) => tweet.idUser === idUser
-    );
+    const loggedUserId = loggedUser ? JSON.parse(loggedUser).idUser : null;
+
+    const userId = idUser ?? loggedUserId;
 
     useEffect(() => {
-        if (idUser) {
-            dispatch(fetchUserById(idUser));
-            dispatch(fetchTweets());
+        if (userId) {
+            dispatch(fetchUserById(userId));
         }
-    }, [dispatch, idUser]);
+    }, [dispatch, userId]);
 
     return (
         <Container>
@@ -65,9 +62,19 @@ function Profile() {
                         @{user?.nome.toLowerCase().replace(/\s+/g, "") ?? ""}
                     </Typography>
                 </Box>
+
+                {user?.idUser !== loggedUserId &&(
+                    <Button variant="contained" color="primary" sx={{ marginTop: "5px", borderRadius: "16px" }}>Follow</Button>
+                )}
+
             </ProfileInfo>
 
-            {error ? (
+            {loading ? (
+                <Typography sx={{ padding: 2 }}>
+                    Carregando Tweets...
+                </Typography>
+            ) :
+            error ? (
                 <Typography color="error" sx={{ padding: 2}}>
                     {error}
                 </Typography>
